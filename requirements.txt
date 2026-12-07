@@ -1,0 +1,27 @@
+pyyaml
+
+# proto
+protobuf
+grpcio-tools
+
+# to run API server
+connectrpc
+fastapi
+pyjwt
+uvicorn
+
+# For telemetry
+ua-parser
+user-agents
+
+# to run grpc-based services
+connectrpc-grpcreflect
+hypercorn
+
+# for storage service
+pymongo
+sqlalchemy
+
+# Observability
+boto3
+botocore[crt]
