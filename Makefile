@@ -14,6 +14,10 @@ all: build
 setup-submodules:
 	git submodule update --init --recursive
 
+prep-linux:
+	sudo apt-get update
+	sudo apt-get install -y protobuf-compiler libprotobuf-dev nodejs npm yq mkcert
+
 prep-mac:
 	brew install awscli -y
 	brew install protobuf -y

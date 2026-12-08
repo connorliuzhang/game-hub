@@ -10,5 +10,5 @@ build:
 	npm run build
 
 run:
-	echo -ne "\e]0;web\a"
+	echo -ne "\e]0;Web\a"
 	npm run dev

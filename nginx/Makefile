@@ -45,4 +45,5 @@ build: clear
 # RUN (dev)
 
 run: build
-	exec nginx -p $(WORKING_DIR) -e $(ERR_LOG) -c $(WORKING_DIR)/nginx-dev.conf -g 'daemon off;'
+	@echo -ne "\e]0;Nginx\a"
+	exec sudo nginx -p $(WORKING_DIR) -e $(ERR_LOG) -c $(WORKING_DIR)/nginx-dev.conf -g 'daemon off;'
