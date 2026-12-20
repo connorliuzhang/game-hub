@@ -46,11 +46,25 @@
               label="Password"
               variant="outlined"
               prepend-inner-icon="mdi-lock"
-              type="password"
+              :type="showPassword ? 'text' : 'password'"
               :rules="requiredRules"
               hide-details="auto"
               @keydown.enter="handleSignUp"
-            />
+            >
+              <template #append-inner>
+                <v-btn
+                  icon
+                  size="small"
+                  variant="text"
+                  type="button"
+                  :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                  :aria-pressed="showPassword"
+                  @click.stop="showPassword = !showPassword"
+                >
+                  <v-icon>{{ showPassword ? 'mdi-eye-off' : 'mdi-eye' }}</v-icon>
+                </v-btn>
+              </template>
+            </v-text-field>
           </v-col>
         </v-row>
       </v-container>
@@ -91,6 +105,7 @@ const firstName = ref('')
 const lastName = ref('')
 const email = ref('')
 const password = ref('')
+const showPassword = ref(false)
 
 const requiredRules: ValidationRule[] = [
   (v: string) => (v ?? '').trim() !== '' || 'Required.'

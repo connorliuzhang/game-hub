@@ -16,9 +16,23 @@
         label="Password"
         variant="outlined"
         prepend-inner-icon="mdi-lock"
-        type="password"
+        :type="showPassword ? 'text' : 'password'"
         @keydown.enter="handleLogin"
-      />
+      >
+        <template #append-inner>
+          <v-btn
+            icon
+            size="small"
+            variant="text"
+            type="button"
+            :aria-label="showPassword ? 'Hide password' : 'Show password'"
+            :aria-pressed="showPassword"
+            @click.stop="showPassword = !showPassword"
+          >
+            <v-icon>{{ showPassword ? 'mdi-eye-off' : 'mdi-eye' }}</v-icon>
+          </v-btn>
+        </template>
+      </v-text-field>
 
       <v-alert v-if="errorMessage" type="error" variant="tonal" class="mb-4">
         {{ errorMessage }}
@@ -49,6 +63,7 @@ import { login } from '@/libs/user'
 
 const email = ref('')
 const password = ref('')
+const showPassword = ref(false)
 const errorMessage = ref('')
 const successMessage = ref('')
 const isSubmitting = ref(false)

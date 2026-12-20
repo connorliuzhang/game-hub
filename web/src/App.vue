@@ -3,7 +3,7 @@
     <v-app-bar class="app-bar" flat scroll-behavior="hide" scroll-threshold="160">
       <v-app-bar-title class="app-title">
         <router-link to="/" class="text-decoration-none text-reset">
-          BOOTSTRAP APP
+          PEBBLE ARCADE
         </router-link>
       </v-app-bar-title>
 
