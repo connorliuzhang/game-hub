@@ -3,6 +3,7 @@ import Login from '@/views/Login.vue'
 import SignUp from '@/views/SignUp.vue'
 import Settings from '@/views/Settings.vue'
 import GameHub from '@/views/GameHub.vue'
+import StickmanShowdown from '@/views/StickmanShowdown.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -11,6 +12,11 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: GameHub,
+    },
+    {
+      path: '/stickman-showdown',
+      name: 'stickman-showdown',
+      component: StickmanShowdown,
     },
     {
       path: '/signup',
